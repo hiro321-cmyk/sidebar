@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    *{
+      padding:0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    .sidebar{
+     background-color: black;
+     width: 200px;
+     left:-200px;
+     position: fixed;
+     height: 100%;
+     padding-top:20px;
+     top:0;
+    }
+    #btn{
+      font-size: 2em;
+      margin:10px;
+      padding:10px;
+      border:none;
+      background-color: brown;
+      color:white;
+      border-radius: 5px;
+    }
+    .sidebar a{
+      display:block;
+      text-align: center;
+      color:white;
+      text-decoration: none;
+      font-size: 22px;
+      line-height: 3;
+    }
+    .closebutton{
+      position: absolute;
+    right:10px;      
+    top:10px;
+    }
+    .closebutton button{
+      padding:8px;
+      border:none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .sidebar.active{
+      left:0;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="btn" onclick="siderbar()">☰</button>
+  <div class="sidebar" id="sidebar">
+    <span class="closebutton" onclick="siderbar()"><button>X</button></span>
+    <a href="#">About</a>
+    <a href="#">Home</a>
+    <a href="#">Help</a>
+  </div>
+  
+
+
+
+  <script>
+    function siderbar(){
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+  </script>
+</body>
+</html>
